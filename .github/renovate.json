@@ -19,7 +19,8 @@
     {
       "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
-      "groupName": "go minor and patch"
+      "groupName": "go minor and patch",
+      "automerge": true
     },
     {
       "description": "The examples require the root module at v0.0.0 and replace it with the local checkout.",
@@ -62,11 +63,18 @@
     },
     {
       "description": "A Go minor release is a new language version, so the go pin gets a pull request of its own.",
-      "matchManagers": ["mise"],
+      "matchManagers": ["mise", "gomod"],
       "matchDepNames": ["go"],
       "groupName": "go toolchain",
       "addLabels": ["go"],
+      "separateMinorPatch": true,
       "automerge": false
+    },
+    {
+      "matchManagers": ["mise", "gomod"],
+      "matchDepNames": ["go"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
     }
   ]
 }
